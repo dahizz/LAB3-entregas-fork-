@@ -1,22 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Arial, Helvetica, sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 716" width="1000" height="716" font-family="Arial, Helvetica, sans-serif" font-size="12">
   <defs>
     <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#3A1520"/>
     </marker>
     <style>
-      .lc3 { fill: #eeeeee; stroke: #555; stroke-width: 1.2; }
-      .mod { fill: #eeeeee; stroke: #d97706; stroke-width: 2.6; }
-      .nue { fill: #fde7c4; stroke: #d97706; stroke-width: 2.6; }
-      .t { fill: #111; }
+      .lc3 { fill: #ffffff; stroke: #7B2D43; stroke-width: 1.2; }
+      .mod { fill: #FAEDF0; stroke: #7B2D43; stroke-width: 2.6; }
+      .nue { fill: #EDBFCB; stroke: #7B2D43; stroke-width: 2.6; }
+      .t { fill: #2B2622; }
       .b { font-weight: bold; }
-      .s { font-size: 11px; fill: #333; }
-      .l { stroke: #333; stroke-width: 1.4; fill: none; }
-      .c { stroke: #2563eb; stroke-width: 1.1; fill: none; stroke-dasharray: 5 4; }
-      .bus { stroke: #111; stroke-width: 6; }
+      .s { font-size: 11px; fill: #4A3F3A; }
+      .l { stroke: #3A1520; stroke-width: 1.4; fill: none; }
+      .c { stroke: #C99A2E; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .bus { stroke: #3A1520; stroke-width: 6; }
     </style>
   </defs>
-  <rect width="1000" height="700" fill="#ffffff"/>
-  <text x="500" y="24" text-anchor="middle" class="t b" font-size="16">Camino de datos de la ISA LOVELACE (procesador multiciclo derivado de la LC-3)</text>
+  <rect width="1000" height="716" fill="#ffffff"/>
+  <rect x="0" y="0" width="1000" height="5" fill="#C99A2E"/>
+  <text x="500" y="24" text-anchor="middle" class="b" font-size="17" style="fill:#7B2D43">Camino de datos supuesto para el modelo de ciclos por instrucción · ISA LOVELACE</text>
 
   <!-- ===== fila superior ===== -->
   <rect class="mod" x="30" y="50" width="130" height="64" rx="4"/>
@@ -90,7 +91,7 @@
   <path class="l" d="M60,160 L60,130 L285,130 L285,114" marker-end="url(#f)"/>
   <path class="l" d="M830,150 L830,130" marker-end="url(#f)"/>
   <path class="c" d="M280,160 L280,152 L550,152 L550,90 L690,90" marker-end="url(#f)"/>
-  <text x="560" y="84" class="s" fill="#2563eb">condición del salto</text>
+  <text x="560" y="84" class="s" fill="#A87A16">condición del salto</text>
   <path class="c" d="M970,237 L980,237 L980,100 L970,100" marker-end="url(#f)"/>
 
   <!-- ===== bus ===== -->
@@ -115,7 +116,7 @@
   <path class="l" d="M250,374 L250,420" marker-end="url(#f)"/>
   <path class="l" d="M250,460 L250,480" marker-end="url(#f)"/>
   <path class="c" d="M310,515 L335,515 L335,600 L990,600 L990,70 L970,70" marker-end="url(#f)"/>
-  <text x="560" y="595" text-anchor="middle" class="s" fill="#2563eb">excepción a la unidad de control</text>
+  <text x="560" y="595" text-anchor="middle" class="s" fill="#A87A16">excepción a la unidad de control</text>
 
   <rect class="lc3" x="360" y="420" width="120" height="40" rx="4"/>
   <text x="420" y="445" text-anchor="middle" class="t b">MDR</text>
@@ -152,5 +153,7 @@
   <text x="528" y="644" class="t">datos</text>
   <line class="c" x1="590" y1="639" x2="630" y2="639"/>
   <text x="638" y="644" class="t">señales de control</text>
-  <text x="30" y="680" class="s">Esquema por bloques, no a nivel de compuertas. Las señales de control de cada bloque salen de la unidad de control y no se dibujan.</text>
+  <text x="30" y="678" class="s">Esquema por bloques, derivado del procesador de la LC-3 de Patt y Patel. Justifica cuántos ciclos (etapas IF, ID, EX, MEM y WB) asigna el modelo de</text>
+  <text x="30" y="694" class="s">ciclos por instrucción a cada clase de instrucción para estimar el tiempo de ejecución; no es un procesador diseñado ni simulado. Las señales de</text>
+  <text x="30" y="710" class="s">control de cada bloque salen de la unidad de control y no se dibujan.</text>
 </svg>

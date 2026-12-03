@@ -1,13 +1,17 @@
 # LOVELACE — Microarquitectura propuesta y costo en hardware
 
-La consigna pide diseñar la ISA, no construir el procesador. Este documento muestra **cómo se
-implementaría** la ISA LOVELACE sobre el camino de datos multiciclo de la LC-3, **de dónde salen los ciclos**
-de `modelo_ciclos.py` y **cuánto hardware agrega** cada instrucción nueva, comparado con lo que ahorra en
-el benchmark. Es un esquema por bloques: no se diseñaron las compuertas.
+La consigna pide diseñar la ISA, no construir el procesador. El tiempo de ejecución se estima con un
+**modelo de ciclos por instrucción** (`modelo_ciclos.py`): a cada instrucción ejecutada se le asigna una
+cantidad de ciclos según su clase y se suman. No es un procesador diseñado ni simulado. Este documento
+justifica esas cantidades: muestra **cómo se implementaría** la ISA LOVELACE sobre el camino de datos de la
+LC-3 de Patt y Patel, **de dónde sale cada número de ciclos** y **cuánto hardware agrega** cada instrucción
+nueva, comparado con lo que ahorra en el benchmark. Es un esquema por bloques: no se diseñaron las
+compuertas.
 
 ## 1. Supuestos (los mismos para las dos ISA)
 
-- Procesador **multiciclo**, como el de la LC-3 en Patt y Patel: un bus interno de 16 bits, un banco de 8
+- Camino de datos como el de la LC-3 en Patt y Patel, donde cada instrucción tarda varios ciclos: un bus
+  interno de 16 bits, un banco de 8
   registros con dos puertos de lectura y uno de escritura, una ALU y una unidad de control con una
   máquina de estados.
 - **La memoria responde en un ciclo** (en la LC-3 real se espera la señal R). Como el supuesto es el mismo
@@ -19,7 +23,10 @@ el benchmark. Es un esquema por bloques: no se diseñaron las compuertas.
 
 ## 2. Camino de datos
 
-![Camino de datos de la ISA LOVELACE](camino_de_datos.svg)
+![Camino de datos supuesto para el modelo de ciclos por instrucción](camino_de_datos.svg)
+
+En el informe (Figura 6) los mismos bloques nuevos se dibujan con la notación del camino de datos del
+material de la cátedra; este esquema, con bus, IR, MAR y MDR, es el que justifica los ciclos del modelo.
 
 | Bloque | En la LC-3 | Cambio en la ISA LOVELACE | Instrucciones que lo usan |
 |---|---|---|---|
@@ -105,7 +112,7 @@ salida. En total, la ISA LOVELACE ejecuta 339 600 instrucciones menos que la LC-
 
 | Hardware agregado | Costo | Aporte medido en el benchmark |
 |---|---|---|
-| Unidad MUL/DIV | 38 flip-flops, reusa el sumador | Seno por Taylor del G21: **+201 132**; `TODEC`: **+45 995** (también usa `ADC` y `SUB`); Booth del G18: +4208; EXP del G6: +3082; `OUTVAL` del G27: +2882; SQRT del G9: +2840; LOG del G14: +1704; LOG del G11: +1115. Además hace los corrimientos de cantidad variable (x >> k = parte alta de x·2^(16−k)). Es el bloque que más aporta: las rutinas que lo usan suman unas **264 000 instrucciones** |
+| Unidad MUL/DIV | 38 flip-flops, reusa el sumador | Seno por Taylor del G21: **+201 132**; `TODEC`: **+45 995** (también usa `ADC` y `SUB`); Booth del G18: +4208; EXP del G6: +3082; `OUTVAL` del G27: +2882; SQRT del G9: +2840; LOG del G14: +1704; LOG del G11: +1115. Además hace los corrimientos de cantidad variable (x >> k = parte alta de x·2^(16−k)). Es el bloque que más aporta: las rutinas que lo usan suman unas **263 000 instrucciones** (aproximado, porque los aportes se superponen) |
 | Desplazador de barril | 85 multiplexores | CORDIC del G19: +3766; en SQRT del G9, LOG del G14 y DIV Newton del G12 (+697) reemplaza lazos que corrían de a un bit. El `PUTS` del sistema operativo lo usa para separar los dos caracteres de cada palabra |
 | C, V y `ADC` | 2 flip-flops y un multiplexor | `SUMOVER` del G27 ejecutaba **49 625** instrucciones; con `ADD` + `ADC` cada suma de 32 bits bajó de 39 a 5 instrucciones, y la nueva `TODEC` ya no la llama |
 | `BRR` y `DBP` | NOR de 16 entradas y estados de control | Solo con la mirilla, sin tocar el código: **+794** (`BRR` +573, `DBP` +221). `BRR` es la instrucción nueva más ejecutada (778 veces); `DBP`, 317 |
@@ -114,7 +121,7 @@ salida. En total, la ISA LOVELACE ejecuta 339 600 instrucciones menos que la LC-
 
 **Conclusión.** Con unos 48 flip-flops y unas 300 compuertas más (+24 % de elementos de memoria y sin
 nuevos sumadores), el benchmark ejecuta **19,97 veces menos instrucciones** y es **14,26 veces más rápido**
-en ciclos, con el mismo período de reloj. Más del 75 % del ahorro (unas 264 000 de 339 600 instrucciones)
+en ciclos, con el mismo período de reloj. Más del 75 % del ahorro (unas 263 000 de 339 600 instrucciones)
 viene de la unidad MUL/DIV, que es también el bloque más barato en relación con lo que aporta, porque reusa
 el sumador de la ALU.
 
