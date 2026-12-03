@@ -32,7 +32,7 @@ Instructivo para ejecutar el simulador y el ensamblador de LOVELACE con el bench
 | `bitacora_isa_G23.md` | **Bitácora** de investigación del Lab 3c |
 | `isa/ESPECIFICACION_ISA.md` | **Especificación de la ISA**: formatos, mapa de opcodes, codificación bit a bit, banderas, sistema operativo, ensamblador y uso real de cada instrucción nueva |
 | `isa/MICROARQUITECTURA.md` y `isa/camino_de_datos.svg` | **Microarquitectura y camino de datos**: cómo se implementaría la ISA sobre el procesador de la LC-3, de dónde salen los ciclos del modelo y cuánto hardware agrega |
-| `adicionales/` | Material complementario: resumen de la verificación contra la LC-3, las 81 pruebas de las instrucciones, el benchmark portado sin optimizar y el perfil en la LC-3 (ver su `README.md`) |
+| `adicionales/` | Material complementario para **reproducir la verificación**: simulador de la LC-3 de referencia, benchmark original, prueba diferencial, pruebas exhaustivas, guiones de teclado, las 81 pruebas de las instrucciones, modelo de ciclos, módulos reescritos, benchmark sin optimizar y perfil en la LC-3 (ver su `README.md`) |
 | `simulador/simulador.py` | Simulador funcional: ejecuta la imagen `.hex` o `.bin` (no acepta assembly) |
 | `simulador/interfaz.py` | **Interfaz gráfica** del simulador (mismo núcleo y mismas cifras que `simulador.py`) |
 | `simulador/ensamblador.py` | Ensamblador: traduce el assembly a `.hex`, `.bin`, `.sym` (símbolos) y `.map` (mapa de memoria) |
@@ -159,12 +159,12 @@ se detiene y muestra una excepción con la dirección.
 
 ## Repositorio completo
 
-El repositorio completo del grupo, con el porte desde la LC-3, las 81 pruebas de la ISA, la prueba diferencial de
-las subrutinas contra la LC-3, el modelo de ciclos y la verificación automática (`python construir.py`), está en
-GitHub (`dahizz/lab3c-isa-g23`, con acceso de la cátedra).
+El repositorio completo del grupo, con el porte automático desde la LC-3, el estudio de aporte de cada
+optimización y la reconstrucción y verificación automática de todo (`python construir.py`), está en GitHub
+(`dahizz/lab3c-isa-g23`, con acceso de la cátedra).
 
 El informe del Lab 3c ([`Informe_Lab3c_Grupo23.pdf`](Informe_Lab3c_Grupo23.pdf)) y la bitácora
 ([`bitacora_isa_G23.md`](bitacora_isa_G23.md)) están en esta misma carpeta, y la documentación de la ISA, en
-[`isa/`](isa/). Los programas que esos documentos mencionan y no están en esta carpeta (`modelo_ciclos.py`,
-`estudio_aporte.py`, la prueba diferencial y las pruebas exhaustivas) están en el repositorio completo; las
-81 pruebas de las instrucciones están también en [`adicionales/pruebas/`](adicionales/pruebas/).
+[`isa/`](isa/). El modelo de ciclos y todas las pruebas que mencionan esos documentos están en
+[`adicionales/`](adicionales/) y se ejecutan con el simulador entregado; solo `estudio_aporte.py` queda en el
+repositorio completo.

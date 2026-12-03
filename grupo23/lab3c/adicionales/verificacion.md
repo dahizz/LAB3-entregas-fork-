@@ -1,8 +1,10 @@
 # Verificación de LOVELACE contra la LC-3
 
 Resumen de las pruebas que comprueban que el benchmark da **la misma salida que en la LC-3** y que cada subrutina
-reescrita devuelve **los mismos resultados** que la original. Las cifras son las que da `python construir.py` en el
-repositorio completo del grupo (`dahizz/lab3c-isa-g23`), ejecutado desde cero el 3/12/2026.
+reescrita devuelve **los mismos resultados** que la original. Las cifras son las que dan las pruebas de
+[`pruebas/`](pruebas/), ejecutadas el 3/12/2026 desde esta entrega con el simulador de `simulador/`, y coinciden
+con las de `python construir.py` en el repositorio completo del grupo. Los comandos están en el
+[`README.md`](README.md) de esta carpeta.
 
 ## 1. Benchmark completo (23 operaciones, modo automático)
 
@@ -16,7 +18,9 @@ repositorio completo del grupo (`dahizz/lab3c-isa-g23`), ejecutado desde cero el
 | + cadenas empaquetadas (`-S`) | **17 905** | **−95,0 %** | **11 980** | idéntica |
 
 Contando también el sistema operativo: LC-3 379 579 → LOVELACE 28 855 (−92,4 %, 13,15 veces menos).
-Con el modelo de ciclos: 19,97 veces menos instrucciones y 14,26 veces menos ciclos.
+Con el modelo de ciclos por instrucción ([`modelo_ciclos.py`](modelo_ciclos.py)): 1 333 071 ciclos en la LC-3 contra
+93 454 en LOVELACE, es decir, 19,97 veces menos instrucciones y 14,26 veces menos ciclos (11,28 si `MUL` y `DIV`
+tardaran el doble; 10,41 contando el sistema operativo).
 
 La versión «porte sin optimizar» está en [`benchmark_sin_optimizar/`](benchmark_sin_optimizar/).
 
@@ -67,12 +71,13 @@ comparan los resultados y los registros que la subrutina debe conservar.
 | EXP (G6) | Las 65 536 entradas Q3.12 contra la rutina original en la LC-3: resultado, variables de estado y registros | 0 diferencias |
 | Tabla de seno y coseno (G22) | Las 65 536 entradas Q3.12 de la versión V3, portada, contra la LC-3, y los registros que deben conservarse | 0 diferencias |
 
-Las pruebas completas de EXP y del G22 tardan varios minutos, por eso `construir.py` corre una muestra (676
-entradas de cada una, 0 diferencias en la ejecución del 3/12/2026) y la prueba completa se ejecuta aparte con
-`python isa_g23/pruebas/exhaustivo_exp.py 1` y `python isa_g23/pruebas/exhaustivo_g22.py 1`.
+En la ejecución del 3/12/2026, `TODEC` se probó completo (las 65 536 fracciones y las 524 288 partes enteras,
+0 diferencias). Las pruebas completas de EXP y del G22 tardan varios minutos, por eso por defecto se corre una
+muestra (676 entradas de cada una, 0 diferencias); la completa se ejecuta con
+`python adicionales/pruebas/exhaustivo_exp.py 1` y `python adicionales/pruebas/exhaustivo_g22.py 1`.
 
 ## 5. Pruebas de las instrucciones
 
 81 pruebas automáticas de cada instrucción de la ISA (resultado y banderas, extensión de signo, orden de bytes,
-excepciones, `PUSH`/`POP`, `TRAP`, codificación bit a bit, ensamblador y desensamblador): **81 de 81**. Están en
-[`pruebas/test_isa.py`](pruebas/test_isa.py) y se pueden correr con el simulador entregado.
+excepciones, `PUSH`/`POP`, `TRAP`, codificación bit a bit, ensamblador y desensamblador): **81 de 81**, en
+[`pruebas/test_isa.py`](pruebas/test_isa.py).

@@ -17,7 +17,7 @@
 - `lab3c/ejemplos/`: la calculadora por teclado y un programa de prueba de teclado.
 - `lab3c/Informe_Lab3c_Grupo23.pdf` y `lab3c/bitacora_isa_G23.md`: el informe y la bitácora del Lab 3c.
 - `lab3c/isa/`: la documentación de la ISA (especificación, microarquitectura y camino de datos).
-- `lab3c/adicionales/`: material complementario (verificación contra la LC-3, pruebas, benchmark sin optimizar y perfil).
+- `lab3c/adicionales/`: material para reproducir la verificación contra la LC-3 (simulador de referencia, pruebas, modelo de ciclos, módulos reescritos, benchmark original y sin optimizar, perfil).
 
 | | LC-3 | LOVELACE |
 |---|---:|---:|
