@@ -156,5 +156,7 @@ se detiene y muestra una excepción con la dirección.
 
 El repositorio completo del grupo, con el porte desde la LC-3, las 81 pruebas de la ISA, la prueba diferencial de
 las subrutinas contra la LC-3, el modelo de ciclos y la verificación automática (`python construir.py`), está en
-GitHub (`dahizz/lab3c-isa-g23`, con acceso de la cátedra). La documentación detallada de la ISA y el informe se
-entregan hasta el martes 1/12/2026, como indicó la cátedra.
+GitHub (`dahizz/lab3c-isa-g23`, con acceso de la cátedra).
+
+El informe del Lab 3c está en [`../informes/Informe_Lab3c_Grupo23.pdf`](../informes/Informe_Lab3c_Grupo23.pdf) y la
+bitácora, en [`../bitacoras/bitacora_isa_G23.md`](../bitacoras/bitacora_isa_G23.md).
