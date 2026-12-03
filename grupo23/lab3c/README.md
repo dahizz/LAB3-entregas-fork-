@@ -32,6 +32,7 @@ Instructivo para ejecutar el simulador y el ensamblador de LOVELACE con el bench
 | `bitacora_isa_G23.md` | **Bitácora** de investigación del Lab 3c |
 | `isa/ESPECIFICACION_ISA.md` | **Especificación de la ISA**: formatos, mapa de opcodes, codificación bit a bit, banderas, sistema operativo, ensamblador y uso real de cada instrucción nueva |
 | `isa/MICROARQUITECTURA.md` y `isa/camino_de_datos.svg` | **Microarquitectura y camino de datos**: cómo se implementaría la ISA sobre el procesador multiciclo de la LC-3, de dónde salen los ciclos del modelo y cuánto hardware agrega |
+| `adicionales/` | Material complementario: resumen de la verificación contra la LC-3, las 81 pruebas de las instrucciones, el benchmark portado sin optimizar y el perfil en la LC-3 (ver su `README.md`) |
 | `simulador/simulador.py` | Simulador funcional: ejecuta la imagen `.hex` o `.bin` (no acepta assembly) |
 | `simulador/interfaz.py` | **Interfaz gráfica** del simulador (mismo núcleo y mismas cifras que `simulador.py`) |
 | `simulador/ensamblador.py` | Ensamblador: traduce el assembly a `.hex`, `.bin`, `.sym` (símbolos) y `.map` (mapa de memoria) |
