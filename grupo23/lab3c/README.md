@@ -28,6 +28,8 @@ Instructivo para ejecutar el simulador y el ensamblador de LOVELACE con el bench
 
 | Carpeta / archivo | Qué es |
 |---|---|
+| `Informe_Lab3c_Grupo23.pdf` | **Informe** del Lab 3c |
+| `bitacora_isa_G23.md` | **Bitácora** de investigación del Lab 3c |
 | `simulador/simulador.py` | Simulador funcional: ejecuta la imagen `.hex` o `.bin` (no acepta assembly) |
 | `simulador/interfaz.py` | **Interfaz gráfica** del simulador (mismo núcleo y mismas cifras que `simulador.py`) |
 | `simulador/ensamblador.py` | Ensamblador: traduce el assembly a `.hex`, `.bin`, `.sym` (símbolos) y `.map` (mapa de memoria) |
@@ -158,5 +160,5 @@ El repositorio completo del grupo, con el porte desde la LC-3, las 81 pruebas de
 las subrutinas contra la LC-3, el modelo de ciclos y la verificación automática (`python construir.py`), está en
 GitHub (`dahizz/lab3c-isa-g23`, con acceso de la cátedra).
 
-El informe del Lab 3c está en [`../informes/Informe_Lab3c_Grupo23.pdf`](../informes/Informe_Lab3c_Grupo23.pdf) y la
-bitácora, en [`../bitacoras/bitacora_isa_G23.md`](../bitacoras/bitacora_isa_G23.md).
+El informe del Lab 3c ([`Informe_Lab3c_Grupo23.pdf`](Informe_Lab3c_Grupo23.pdf)) y la bitácora
+([`bitacora_isa_G23.md`](bitacora_isa_G23.md)) están en esta misma carpeta.

@@ -15,6 +15,7 @@
 - `lab3c/simulador/`: simulador funcional (`simulador.py`), interfaz gráfica (`interfaz.py`) y ensamblador.
 - `lab3c/benchmark/`: el benchmark ya ensamblado (`.hex`, `.bin`) y los `.asm` con que se ensambla.
 - `lab3c/ejemplos/`: la calculadora por teclado y un programa de prueba de teclado.
+- `lab3c/Informe_Lab3c_Grupo23.pdf` y `lab3c/bitacora_isa_G23.md`: el informe y la bitácora del Lab 3c.
 
 | | LC-3 | LOVELACE |
 |---|---:|---:|
