@@ -50,7 +50,7 @@ Instructivo para ejecutar el simulador y el ensamblador de LOVELACE con el bench
 
 Python 3.10 o superior. No hace falta instalar ninguna biblioteca.
 
-Todos los comandos se ejecutan **desde esta carpeta** (la del grupo).
+Todos los comandos se ejecutan **desde esta carpeta** (`grupo23/lab3c/`).
 
 ## 1. Ejecutar el benchmark ya ensamblado
 
@@ -166,4 +166,5 @@ GitHub (`dahizz/lab3c-isa-g23`, con acceso de la cátedra).
 El informe del Lab 3c ([`Informe_Lab3c_Grupo23.pdf`](Informe_Lab3c_Grupo23.pdf)) y la bitácora
 ([`bitacora_isa_G23.md`](bitacora_isa_G23.md)) están en esta misma carpeta, y la documentación de la ISA, en
 [`isa/`](isa/). Los programas que esos documentos mencionan y no están en esta carpeta (`modelo_ciclos.py`,
-`estudio_aporte.py` y las pruebas) están en el repositorio completo.
+`estudio_aporte.py`, la prueba diferencial y las pruebas exhaustivas) están en el repositorio completo; las
+81 pruebas de las instrucciones están también en [`adicionales/pruebas/`](adicionales/pruebas/).

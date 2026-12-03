@@ -244,7 +244,7 @@ espacios (16 por línea). El simulador acepta `.hex` o `.bin` y no acepta assemb
 
 Veces que se ejecuta cada instrucción nueva en la versión final (`-O -D -S`, con la segunda etapa de
 optimización del 27/11/2026). «Sitios» son las direcciones distintas del programa donde aparece y se
-ejecuta. Los guiones de teclado son los 5 de `isa_g23/pruebas/interactivo/` (menús, lectura de números y
+ejecuta. Los guiones de teclado son los 5 de `isa_g23/pruebas/interactivo/` del repositorio completo (menús, lectura de números y
 casos borde que el modo automático no recorre).
 
 | Instrucción | Benchmark: programa | Sitios | Benchmark: SO | Guiones de teclado: programa |
